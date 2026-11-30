@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="description" content="12월 강의 신청을 접수합니다." />
+    <title>12월 강의 신청</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="12월 강의 신청 홈"><span class="brand-mark">L</span><span>LEARN<span class="brand-light"> / CLASS</span></span></a>
+      <a class="admin-link" href="?admin=1">관리자 대시보드 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section id="application-view" class="application-layout">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> DECEMBER 2026 · CLASS REGISTRATION</p>
+          <h1>배움이 이어지는<br /><span>12월의 시간</span></h1>
+          <p class="intro-copy">참여할 강의 날짜를 고르고 신청 정보를 남겨주세요.<br class="desktop-break" /> 여러 날짜를 함께 선택할 수 있습니다.</p>
+          <div class="session-note"><span class="note-icon">✳</span><span><strong>원하는 날짜를 모두 선택해 주세요.</strong><br />신청 후 담당자가 확인 연락을 드립니다.</span></div>
+          <div class="intro-index"><span>01</span><span class="index-rule"></span><span>신청 접수</span></div>
+        </div>
+
+        <section class="form-card" aria-labelledby="form-title">
+          <div class="card-heading"><div><p class="card-kicker">CLASS APPLICATION</p><h2 id="form-title">수강 신청하기</h2></div><span class="required-note"><i>*</i> 필수 항목</span></div>
+          <form id="application-form">
+            <fieldset class="date-fieldset">
+              <legend>강의 날짜 <span class="required">*</span><span class="field-hint">복수 선택 가능</span></legend>
+              <div class="date-options">
+                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-10" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 10일</strong></span><span class="date-tail">01</span></label>
+                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-17" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 17일</strong></span><span class="date-tail">02</span></label>
+                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-24" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 24일</strong></span><span class="date-tail">03</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-fields">
+              <label class="text-field"><span>회원번호 <i>*</i></span><input name="memberNumber" required maxlength="40" autocomplete="off" placeholder="회원번호를 입력해 주세요" /></label>
+              <label class="text-field"><span>회원명 <i>*</i></span><input name="memberName" required maxlength="60" autocomplete="name" placeholder="이름을 입력해 주세요" /></label>
+              <label class="text-field"><span>연락처 <i>*</i></span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="010-0000-0000" /></label>
+            </div>
+            <label class="privacy-check"><input type="checkbox" name="privacyConsent" required /><span class="small-check" aria-hidden="true">✓</span><span>신청 접수와 연락을 위한 개인정보 수집·이용에 동의합니다.</span><i>*</i></label>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            <button class="submit-button" type="submit"><span>신청서 제출하기</span><span aria-hidden="true">↗</span></button>
+            <p class="secure-note"><span aria-hidden="true">▣</span> 입력하신 정보는 강의 신청 확인 목적으로만 사용됩니다.</p>
+          </form>
+        </section>
+      </section>
+
+      <section id="admin-view" class="admin-view" hidden>
+        <div class="admin-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> PRIVATE · ADMIN</p><h1>신청 현황</h1><p class="intro-copy">접수된 강의 신청을 확인하고 내려받을 수 있습니다.</p></div><a class="back-link" href="./">← 신청 페이지</a></div>
+        <section id="login-panel" class="login-card"><p class="card-kicker">ADMIN SIGN IN</p><h2>관리자 로그인</h2><p class="login-copy">승인된 관리자 계정으로 로그인해 주세요.</p><form id="login-form"><label class="text-field"><span>이메일</span><input type="email" name="email" autocomplete="username" required placeholder="admin@example.com" /></label><label class="text-field"><span>비밀번호</span><input type="password" name="password" autocomplete="current-password" required placeholder="비밀번호를 입력해 주세요" /></label><p id="login-message" class="form-message" role="status"></p><button class="submit-button" type="submit"><span>로그인</span><span aria-hidden="true">↗</span></button></form></section>
+        <section id="dashboard-panel" hidden>
+          <div class="dashboard-toolbar"><div><p class="card-kicker">APPLICATIONS</p><h2>접수 내역 <span id="application-count" class="count-pill">0</span></h2></div><div class="toolbar-actions"><button id="refresh-button" class="quiet-button" type="button">새로고침</button><button id="export-button" class="quiet-button" type="button">CSV 내려받기</button><button id="logout-button" class="quiet-button" type="button">로그아웃</button></div></div>
+          <div id="date-summary" class="summary-grid"></div>
+          <div class="table-wrap"><table><thead><tr><th>신청일</th><th>강의 날짜</th><th>회원번호</th><th>회원명</th><th>연락처</th></tr></thead><tbody id="application-rows"></tbody></table><p id="empty-state" class="empty-state" hidden>아직 접수된 신청이 없습니다.</p></div>
+          <p id="dashboard-message" class="form-message" role="status"></p>
+        </section>
+      </section>
+    </main>
+    <footer><span>LEARN / CLASS</span><span>DECEMBER 2026</span></footer>
+  </body>
+</html>
