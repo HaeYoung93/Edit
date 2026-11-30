@@ -12,7 +12,7 @@ create table if not exists public.course_applications (
 );
 
 create table if not exists public.course_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade
+  user_id uuid primary key references auth.users(4249eefd-ed5e-454d-b5f2-39c2d06b52a5) on delete cascade
 );
 
 alter table public.course_applications enable row level security;
