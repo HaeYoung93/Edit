@@ -33,12 +33,12 @@ create policy "Only listed admins can read applications"
   on public.course_applications for select to authenticated
   using (exists (
     select 1 from public.course_admins
-    where course_admins.user_id = (select auth.uid())
+    where course_admins.user_id = (select auth.uid(4249eefd-ed5e-454d-b5f2-39c2d06b52a5))
   ));
 
 drop policy if exists "Admins can read their own admin record" on public.course_admins;
 create policy "Admins can read their own admin record"
   on public.course_admins for select to authenticated
-  using (user_id = (select auth.uid()));
+  using (user_id = (select auth.uid(4249eefd-ed5e-454d-b5f2-39c2d06b52a5)));
 
 grant usage, select on sequence public.course_applications_id_seq to anon, authenticated;
