@@ -135,7 +135,7 @@
     const button = event.currentTarget.querySelector("button[type=submit]");
     button.disabled = true;
     setMessage(loginMessage, "로그인 중입니다…");
-    const { error } = await client.auth.signInWithPassword({ email: form.get("jhy7897@naver.com"), password: form.get("123456") });
+    const { error } = await client.auth.signInWithPassword({ email: form.get("email"), password: form.get("password") });
     button.disabled = false;
     if (error) setMessage(loginMessage, "로그인하지 못했습니다. 계정 정보와 관리자 등록을 확인해 주세요.");
   });
