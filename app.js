@@ -1,5 +1,5 @@
 (() => {
-  const DATES = ["2026-12-10", "2026-12-17", "2026-12-24"];
+  const DATES = ["2026-12-17"];
   const labels = new Map(DATES.map((date) => [date, `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일`]));
   const config = window.APP_CONFIG || {};
   const configured = config.supabaseUrl && !config.supabaseUrl.startsWith("YOUR_") && config.supabaseAnonKey && !config.supabaseAnonKey.startsWith("YOUR_");
@@ -40,6 +40,7 @@
       class_dates: dates,
       member_number: String(formData.get("memberNumber")).trim(),
       member_name: String(formData.get("memberName")).trim(),
+      group_center: String(formData.get("groupCenter")).trim(),
       phone: String(formData.get("phone")).trim(),
     });
     submit.disabled = false;
@@ -110,12 +111,13 @@
   }
 
   function exportCsv(applications) {
-    const header = ["신청일", "강의 날짜", "회원번호", "회원명", "연락처"];
+    const header = ["신청일", "강의 날짜", "회원번호", "회원명", "그룹/센터", "연락처"];
     const rows = applications.map((item) => [
       new Date(item.created_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }),
       (item.class_dates || []).map((date) => labels.get(date) || date).join(" / "),
       item.member_number,
       item.member_name,
+      item.group_center,
       item.phone,
     ]);
     const csv = [header, ...rows].map((row) => row.map((value) => `"${String(value ?? "").replaceAll('"', '""')}"`).join(",")).join("\r\n");
