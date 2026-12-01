@@ -12,7 +12,7 @@ create table if not exists public.course_applications (
 );
 
 create table if not exists public.course_admins (
-  user_id uuid primary key references auth.users(4249eefd-ed5e-454d-b5f2-39c2d06b52a5) on delete cascade
+  user_id uuid primary key references auth.users(id) on delete cascade
 );
 
 alter table public.course_applications enable row level security;
@@ -33,7 +33,7 @@ create policy "Only listed admins can read applications"
   on public.course_applications for select to authenticated
   using (exists (
     select 1 from public.course_admins
-    where course_admins.user_id = (select auth.uid(4249eefd-ed5e-454d-b5f2-39c2d06b52a5))
+    where course_admins.user_id = (select auth.uid())
   ));
 
 drop policy if exists "Admins can read their own admin record" on public.course_admins;
