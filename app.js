@@ -65,7 +65,7 @@
 
   async function refreshDashboard() {
     setMessage(dashboardMessage, "신청 내역을 불러오는 중입니다…");
-    const { data, error } = await client.from("course_applications").select("id, created_at, class_dates, member_number, member_name, phone").order("created_at", { ascending: false });
+    const { data, error } = await client.from("course_applications").select("id, created_at, class_dates, member_number, member_name, phone, group_center").order("created_at", { ascending: false });
     if (error) {
       setMessage(dashboardMessage, "신청 내역을 불러오지 못했습니다. 관리자 권한과 데이터베이스 설정을 확인해 주세요.");
       return;
