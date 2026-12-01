@@ -36,16 +36,15 @@
             <fieldset class="date-fieldset">
               <legend>강의 날짜 <span class="required">*</span><span class="field-hint">복수 선택 가능</span></legend>
               <div class="date-options">
-                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-10" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 10일</strong></span><span class="date-tail">01</span></label>
-                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-17" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 17일</strong></span><span class="date-tail">02</span></label>
-                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-24" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 24일</strong></span><span class="date-tail">03</span></label>
-              </div>
+                <label class="date-option"><input type="checkbox" name="classDate" value="2026-12-17" /><span class="date-check" aria-hidden="true">✓</span><span class="date-main"><span class="date-month">THU · DEC</span><strong>12월 17일</strong></span><span class="date-tail">01</span></label>
+                </div>
             </fieldset>
 
             <div class="form-fields">
               <label class="text-field"><span>회원번호 <i>*</i></span><input name="memberNumber" required maxlength="40" autocomplete="off" placeholder="회원번호를 입력해 주세요" /></label>
               <label class="text-field"><span>회원명 <i>*</i></span><input name="memberName" required maxlength="60" autocomplete="name" placeholder="이름을 입력해 주세요" /></label>
               <label class="text-field"><span>연락처 <i>*</i></span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="010-0000-0000" /></label>
+              <label class="text-field"><span>그룹/센터 <span class="required">*</span></span><input name="groupCenter" required maxlength="60" autocomplete="off" /></label>
             </div>
             <label class="privacy-check"><input type="checkbox" name="privacyConsent" required /><span class="small-check" aria-hidden="true">✓</span><span>신청 접수와 연락을 위한 개인정보 수집·이용에 동의합니다.</span><i>*</i></label>
             <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
