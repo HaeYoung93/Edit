@@ -144,10 +144,51 @@
 
   $("#refresh-button").addEventListener("click", refreshDashboard);
   $("#logout-button").addEventListener("click", () => client.auth.signOut());
-  client?.auth.onAuthStateChange((_event, session) => {
-    const signedIn = Boolean(session);
-    loginPanel.hidden = signedIn;
-    dashboardPanel.hidden = !signedIn;
-    if (signedIn) refreshDashboard();
-  });
+  let liveChannel = null;
+
+function notifyNew(item) {
+  setMessage(dashboardMessage, `🔔 새 신청이 접수되었습니다: ${item.member_name} (${item.group_center || "-"})`, true);
+  document.title = "🔔 새 신청 접수";
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = 880;
+    gain.gain.value = 0.15;
+    osc.start();
+    osc.stop(ctx.currentTime + 0.35);
+  } catch {}
+}
+
+function startLive() {
+  if (liveChannel) return;
+  liveChannel = client
+    .channel("applications-live")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "course_applications" }, (payload) => {
+      refreshDashboard().then(() => notifyNew(payload.new));
+    })
+    .subscribe();
+}
+
+function stopLive() {
+  if (!liveChannel) return;
+  client.removeChannel(liveChannel);
+  liveChannel = null;
+}
+
+window.addEventListener("focus", () => { document.title = "12월 강의 신청"; });
+
+client?.auth.onAuthStateChange((_event, session) => {
+  const signedIn = Boolean(session);
+  loginPanel.hidden = signedIn;
+  dashboardPanel.hidden = !signedIn;
+  if (signedIn) {
+    refreshDashboard();
+    startLive();
+  } else {
+    stopLive();
+  }
+});
 })();
