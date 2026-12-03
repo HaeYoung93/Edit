@@ -82,7 +82,7 @@
     for (const item of applications) {
       const tr = document.createElement("tr");
       const submitted = new Date(item.created_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-      const values = [submitted, (item.class_dates || []).map((date) => labels.get(date) || date).join(", "), item.member_number, item.member_name, item.phone];
+      const values = [submitted, (item.class_dates || []).map((date) => labels.get(date) || date).join(", "), item.member_number, item.member_name, item.group_center, item.phone];
       values.forEach((value, index) => {
         const td = document.createElement("td");
         td.textContent = value ?? "";
